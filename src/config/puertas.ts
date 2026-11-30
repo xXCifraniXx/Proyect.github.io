@@ -39,7 +39,8 @@ export const puertas: PuertaAdviento[] = [
     icono: "🎄",
     titulo: "Recuerdo de nuestros domingos en casa",
     mensajeSellado:
-      "v1.3Glbp941ZgMlm0x+O65opA==.7XdEdRTdlMK6JpE/.dzacrQYTW9RsLEkxRujfanLaoqWLL6jrD1DJSvj/w7G3hh3qKU4wDNYPt0ooyMWdijjkJsreOLbFWOFoTLNALeFszN5JhphtvAIhM67cyd88U48NDrPIFaWpr/DgIbRYbLhCxLo="
+      "v1.3Glbp941ZgMlm0x+O65opA==.7XdEdRTdlMK6JpE/.dzacrQYTW9RsLEkxRujfanLaoqWLL6jrD1DJSvj/w7G3hh3qKU4wDNYPt0ooyMWdijjkJsreOLbFWOFoTLNALeFszN5JhphtvAIhM67cyd88U48NDrPIFaWpr/DgIbRYbLhCxLo=",
+    foto: "assets/images/adviento/02.webp"
   },
   {
     dia: 3,
@@ -54,7 +55,8 @@ export const puertas: PuertaAdviento[] = [
     icono: "🎮",
     titulo: "Recuerdo nuestro",
     mensajeSellado:
-      "v1.0j1bPt/i8VZ/lAEBu/U9uQ==.CY2HhBC4XZgN68XW.KYlUVqvJJvprvaAUmyLJ2v8qbSS0H2IJM3Pytp0cFGxKJiBZFD+TKRTdtd8AHVOjPSkYuE4eRD7QMj4Lwxc7tGViORFRFk27V7yjW4iD+OqUkF6S0W92qTYkX4LWU78xfnHR2TdzURdXgzKH2U86FxBPZnYBSwIHWbU2/+YVb+0s3ixcdrLQBhEXnuKj0951srfr+5WtAfEsNI/EQShCoQ=="
+      "v1.0j1bPt/i8VZ/lAEBu/U9uQ==.CY2HhBC4XZgN68XW.KYlUVqvJJvprvaAUmyLJ2v8qbSS0H2IJM3Pytp0cFGxKJiBZFD+TKRTdtd8AHVOjPSkYuE4eRD7QMj4Lwxc7tGViORFRFk27V7yjW4iD+OqUkF6S0W92qTYkX4LWU78xfnHR2TdzURdXgzKH2U86FxBPZnYBSwIHWbU2/+YVb+0s3ixcdrLQBhEXnuKj0951srfr+5WtAfEsNI/EQShCoQ==",
+    foto: "assets/images/adviento/05.webp"
   },
   { dia: 6, icono: "🕯️", borrador: true, mensaje: "" },
   {
@@ -62,7 +64,8 @@ export const puertas: PuertaAdviento[] = [
     icono: "💌",
     titulo: "Mensaje que me enamoraron",
     mensajeSellado:
-      "v1.kduWlVpEsx4m4MSRNA4wJA==.5YpmKwV+XPdnMBc+.wBaKX6H5DdCmaIkbmGXhMoofijq4wuf8FZ/RTcpgOjTm6Ik9nWLGFoCelSyahrVx33dAeujwDg2nyfkRCDdajlvjMhe7dQODD0CX5oxjIceW+YIce+wm7FuUMk//qlA/BXvOooV8CjISDCwEtq2Vs/pjXzkLeV5cillzv3qOC2Kx+ncObuFs6vDS9JrYnObPVWtY9nnfODOXn0yVlvi/76Ml6Lw="
+      "v1.kduWlVpEsx4m4MSRNA4wJA==.5YpmKwV+XPdnMBc+.wBaKX6H5DdCmaIkbmGXhMoofijq4wuf8FZ/RTcpgOjTm6Ik9nWLGFoCelSyahrVx33dAeujwDg2nyfkRCDdajlvjMhe7dQODD0CX5oxjIceW+YIce+wm7FuUMk//qlA/BXvOooV8CjISDCwEtq2Vs/pjXzkLeV5cillzv3qOC2Kx+ncObuFs6vDS9JrYnObPVWtY9nnfODOXn0yVlvi/76Ml6Lw=",
+    foto: "assets/images/adviento/07.webp"
   },
   { dia: 8, icono: "💜", borrador: true, mensaje: "" },
   {
@@ -94,13 +97,14 @@ export const puertas: PuertaAdviento[] = [
     mensajeSellado:
       "v1.ScaBZwZL02Tb1mE0s/9Ofw==.Fy421KdCnugvWCB0.wpM0jVkAzDdyo+m4pXMlPETp4eBvoYkwQnL9dC2TDKdARVFE9I+xoD+3HwBoLqJZpQi9ez/+Z0A+TfufBMUFfwlOa+Ax9gV8+hDze3nsjRWwVokww/6J3dxNkS5bnjL9WBZXixMgBe6IeF8VCAW+UgAz2ZPqm4fjvG90iiRNt/90KW9jgUGeCOwS3NG/73eJILHaSmGG"
   },
-  { dia: 14, icono: "💕", borrador: true, mensaje: "" },
+  { dia: 14, icono: "💕", borrador: true, mensaje: "", foto: "assets/images/adviento/14.webp" },
   {
     dia: 15,
     icono: "🖼️",
     titulo: "Una foto que me encanta",
     mensajeSellado:
-      "v1.AloJaxdahLt0Is3Sdf8+UA==.Xf6OBpczhXy6zOmT.4pVVP6nfskFY4MVN7C72VMkiD0p27qP1gJRbFUinZSfN8G++ZEAsUTdey5tNyNcl+HYnZ5MKGc3X/YdXT9QEFRU6ZCn7lLy5R7CwLgLy7KR14uXlxDTQojj5PFrL2jfNx7BHoHYNPm3GkDixSGq5kSZn74sUzgGtYoAiS1ySxWCeYmUhqmUvSrtcbztTrzBBF/o07h36F71vbdP0TuE2RWg7Op1yKkKkHKLhNNyVGXPCZDMcQDNrhA+OrgrY+61HUT9JpcK9nNqPWW/b"
+      "v1.AloJaxdahLt0Is3Sdf8+UA==.Xf6OBpczhXy6zOmT.4pVVP6nfskFY4MVN7C72VMkiD0p27qP1gJRbFUinZSfN8G++ZEAsUTdey5tNyNcl+HYnZ5MKGc3X/YdXT9QEFRU6ZCn7lLy5R7CwLgLy7KR14uXlxDTQojj5PFrL2jfNx7BHoHYNPm3GkDixSGq5kSZn74sUzgGtYoAiS1ySxWCeYmUhqmUvSrtcbztTrzBBF/o07h36F71vbdP0TuE2RWg7Op1yKkKkHKLhNNyVGXPCZDMcQDNrhA+OrgrY+61HUT9JpcK9nNqPWW/b",
+    foto: "assets/images/adviento/15.webp"
   },
   { dia: 16, icono: "🍦", borrador: true, mensaje: "" },
   {
@@ -138,7 +142,8 @@ export const puertas: PuertaAdviento[] = [
     icono: "🎅",
     titulo: "Mañana es Navidad",
     mensajeSellado:
-      "v1.GZQ1r66QDEGpSUje2fxPMA==.U6mNVTEQ72DbLJQM./a0ldwaNLEfOgZlzgErVkWmW0d7lzWbOdYNAA/0UHJwH4sf6ELKbPPEqNWlNr4/ZrdcbyC9RpHrngeLcOgb2+jWRIxX/KwEeiHgFZC2jPZb/c5+EXcvYgM084BXOgZt9zL93/yAG8fVpQrnc8y5fDWInQvtjrSyimm3h1UYgKuyicNgRx/PukQjriZr1hd9PCXDg1g5MoErgoTdLmm1K6ZNzt+sdFH62GKNmsFzbJ6NdiyaDAI8QeZE3yu6JEpqQJy7EUSVtkw0qmqvFY1/AjjUGQs7e6QZpDYsaDvoJXiq/8m+KuYzG9Gp63kplI3moEERt5RMKsZBaNmB+2e/Sp7/MT+ephBKbZRyvXHK9EGhcBcPwUFtEvMi7y35NN/gyulQ4nDmiZTrilJTxENodWlEry0fvNpCbGTrSFi3sWU703w=="
+      "v1.GZQ1r66QDEGpSUje2fxPMA==.U6mNVTEQ72DbLJQM./a0ldwaNLEfOgZlzgErVkWmW0d7lzWbOdYNAA/0UHJwH4sf6ELKbPPEqNWlNr4/ZrdcbyC9RpHrngeLcOgb2+jWRIxX/KwEeiHgFZC2jPZb/c5+EXcvYgM084BXOgZt9zL93/yAG8fVpQrnc8y5fDWInQvtjrSyimm3h1UYgKuyicNgRx/PukQjriZr1hd9PCXDg1g5MoErgoTdLmm1K6ZNzt+sdFH62GKNmsFzbJ6NdiyaDAI8QeZE3yu6JEpqQJy7EUSVtkw0qmqvFY1/AjjUGQs7e6QZpDYsaDvoJXiq/8m+KuYzG9Gp63kplI3moEERt5RMKsZBaNmB+2e/Sp7/MT+ephBKbZRyvXHK9EGhcBcPwUFtEvMi7y35NN/gyulQ4nDmiZTrilJTxENodWlEry0fvNpCbGTrSFi3sWU703w==",
+    foto: "assets/images/adviento/23.webp"
   },
   { dia: 24, icono: "🎄", borrador: true, mensaje: "" }
 ];
