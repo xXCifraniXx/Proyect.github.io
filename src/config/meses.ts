@@ -58,7 +58,7 @@ export const lineaTiempo: FotoDelMes[] = [
   {
     mes: "2026-11",
     titulo: "Noviembre",
-    src: "assets/images/noviembre.webp",
+    src: "assets/images/noviembre-collage.webp",
     texto: "Ocho meses y todavía jugamos como niños."
   }
 ];
