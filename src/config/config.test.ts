@@ -80,10 +80,12 @@ describe("calendario de adviento (adviento.ts y puertas.ts)", () => {
     expect(new Set(dias).size).toBe(dias.length);
   });
 
-  it("las que no son borrador van selladas, y nunca con el texto a la vista", () => {
+  it("las que no son borrador van selladas (mensaje, vale o los dos), y nunca con el texto a la vista", () => {
     for (const puerta of puertas) {
       expect(puerta.mensaje ?? "", `día ${puerta.dia}`).toBe("");
-      if (!puerta.borrador) expect(puerta.mensajeSellado, `día ${puerta.dia}`).toMatch(/^v1\./);
+      if (puerta.valeSellado !== undefined) expect(puerta.valeSellado, `vale del día ${puerta.dia}`).toMatch(/^v1\./);
+      if (puerta.mensajeSellado !== undefined) expect(puerta.mensajeSellado, `día ${puerta.dia}`).toMatch(/^v1\./);
+      if (!puerta.borrador) expect(puerta.mensajeSellado ?? puerta.valeSellado, `día ${puerta.dia}`).toBeTruthy();
     }
   });
 

@@ -64,6 +64,11 @@ export interface Carta {
   accion?: AccionCarta;
   /** Foto que se ve al abrirla, "assets/images/…" (la usan las puertas del adviento). */
   foto?: string;
+  /**
+   * Un vale (cupón) que se ve al abrirla, sellado como el texto: el JSON
+   * {"por", "detalle", "cuando"} (lo usan las puertas del adviento). No caduca.
+   */
+  valeSellado?: string;
 }
 
 /** Calendario de adviento: de qué año son las puertas y cuándo se ve la página. */

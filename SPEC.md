@@ -299,8 +299,8 @@ más, tres.
 
 Se revisa cada **60 s** por si una carta se desbloquea con la página abierta.
 
-**Ventana de carta:** ícono, fecha, título, foto (si la carta tiene `foto`)
-y texto completo. Si la carta
+**Ventana de carta:** ícono, fecha, título, foto (si la carta tiene `foto`),
+texto completo (si tiene) y el vale (si tiene `valeSellado`, ver 2.8). Si la carta
 tiene `accion`, muestra el botón, que cierra la ventana y lleva a la página
 de esa sección, bajando hasta ella si va dentro de otra (`destino` es el id
 de la sección: `"constelacion"` → `/entretenimiento`, en la constelación;
@@ -472,9 +472,17 @@ hasta = 2027-01-01 00:00   (…hasta antes de aquí; desde aquí, la página
   La puerta `d` se abre a las **00:00 del `d` de diciembre**, hora del
   celular, con la misma regla que La Bóveda (`puedeAbrirse`): **nunca antes**.
 - Cada puerta es una carta (`Carta` sin `fecha`, más `dia`): `icono`,
-  `titulo` (si falta, "Día {d}"), `mensajeSellado`, `foto` y `accion`
-  opcionales. Un día que falta en `puertas.ts`, o que está repetido, se ve
-  como borrador.
+  `titulo` (si falta, "Día {d}"), `mensajeSellado` y/o `valeSellado`, `foto`
+  y `accion` opcionales. Un día que falta en `puertas.ts`, o que está
+  repetido, se ve como borrador.
+- **Vale** (`valeSellado`, sellado como las cartas): en la ventana, debajo
+  del texto, un ticket de papel con talón y perforación. En el talón, el
+  ícono, el día y "dic"; en el cuerpo, "Vale por", `por`, `detalle` (si hay),
+  "Cuándo" (`cuando`, o "Cuando quieras") y "N.º" con el día en tres cifras.
+  **Los vales no caducan**: no tienen fecha de vencimiento y dicen "No
+  caduca". "Canjear" le pone el sello "Canjeado" (sin animación con
+  `prefers-reduced-motion`) y lo guarda en `vales-canjeados`; "Deshacer" se
+  lo quita. Si el sello del vale no se puede abrir, dice `textos.valeError`.
 - **Estados:**
   - **cerrada** (antes de su día): número y 🔒; no se toca; su texto no se
     descifra y su foto no se pide.
@@ -518,7 +526,7 @@ interface Config {
     activa: boolean; salidaBase: string; diasMina: number; diasDescanso: number;
     horaRegreso: "HH:MM"; mesesAMostrar: 1 | 2 | 3 | 4;
   };
-  textos: Record<ClaveTexto, string>;          // 215 claves, ver abajo
+  textos: Record<ClaveTexto, string>;          // 225 claves, ver abajo
   lineaTiempo: { mes: "AAAA-MM"; titulo: string; src: string; texto: string }[];
   mensajesMes: Carta[];                         // normalmente un día 8
   musica: { volumenInicial: number; canciones: { titulo: string; artista: string; src: string }[] };  // al menos una
@@ -543,10 +551,11 @@ interface Carta {
   borrador?: boolean;
   accion?: { destino: IdSeccion; etiqueta: string };
   foto?: string;             // "assets/images/…": se ve al abrirla (puertas del adviento)
+  valeSellado?: string;      // un vale sellado: el JSON {por, detalle?, cuando?} (puertas del adviento)
 }
 
 // src/config/puertas.ts
-type PuertaAdviento = Omit<Carta, "fecha"> & { dia: number };   // dia: 1 a 24, sin repetir
+type PuertaAdviento = Omit<Carta, "fecha"> & { dia: number };   // dia: 1 a 24, sin repetir; sin borrador, lleva mensajeSellado, valeSellado o los dos
 
 interface NubeConfig {
   cieloId: string;           // "nosotros-7f3k9q2m"
@@ -559,7 +568,7 @@ interface NubeConfig {
 welcome 5, hero 5, letter 7, carta 3, surprise 3, timeline 4, mes 1,
 tiempo 9 (título y la franja de arriba), franja 1, label 8, return 2,
 countdown 1, calendar 4, legend 5,
-roster 16, musica 2, boveda 11 (con los recuerdos), adviento 6,
+roster 16, musica 2, boveda 11 (con los recuerdos), adviento 6, vale 9,
 constelacion 4, juego 8,
 cumple 13, final 3. El resto son los textos que antes estaban dentro de los
 componentes (accesibilidad, avisos, página del cielo, sesión, errores).
@@ -585,6 +594,7 @@ dominio empiezan vacías, porque el navegador las guarda por dominio):
 - `constelacion-pendientes-{cieloId}`
 - `cumple-velas-AAAA-MM-DD`
 - `adviento-abiertas-{anio}` (los días de las puertas ya abiertas, `[1,3]`)
+- `vales-canjeados` (las fechas de las puertas cuyo vale se canjeó, `["2026-12-04"]`)
 
 ---
 
@@ -619,7 +629,7 @@ dominio empiezan vacías, porque el navegador las guarda por dominio):
      cierra con Escape.
 4. **Privacidad y seguridad:**
    - cero correos en el código o el repo (solo UIDs);
-   - las cartas solo en `mensajeSellado`;
+   - las cartas solo en `mensajeSellado`, y los vales solo en `valeSellado`;
    - una carta sellada no se descifra ni aparece antes de su fecha; lo mismo
      las puertas del adviento, cuya foto tampoco se pide antes de su día.
 5. **Firebase:** solo el plan **Spark** (Firestore, Authentication con Google,

@@ -297,6 +297,173 @@
     border: 1px solid var(--stroke);
   }
 
+  /* El vale de una puerta del adviento: un ticket de papel con talón y
+     perforación (el diseño del formato de las puertas). Sin fecha de vencimiento. */
+  .vale-bloque {
+    width: 100%;
+    max-width: 400px;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  /* La máscara de las muescas también recorta box-shadow: la sombra va en el contenedor. */
+  .vale-sombra {
+    width: 100%;
+    filter: drop-shadow(0 14px 22px rgb(var(--velo-rgb) / 0.45));
+  }
+  .vale {
+    --corte: 78px;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--corte) minmax(0, 1fr);
+    min-height: 168px;
+    border-radius: 18px;
+    background: var(--paper);
+    color: var(--paper-text);
+    text-align: left;
+    /* Las dos muescas de la perforación, arriba y abajo del talón (la máscara solo usa transparencia). */
+    mask:
+      radial-gradient(circle 11px at var(--corte) 0, transparent 97%, black) top / 100% 51% no-repeat,
+      radial-gradient(circle 11px at var(--corte) 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
+  }
+  .vale-talon {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 2px;
+    padding: 14px 6px;
+    border-radius: 18px 0 0 18px;
+    background: rgb(var(--rose-rgb) / 0.32);
+    border-right: 2px dashed rgb(var(--paper-text-rgb) / 0.28);
+  }
+  .vale-talon-icono {
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .vale-talon-dia {
+    font-family: var(--letra-titulo);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--papel-titulo);
+    font-variant-numeric: tabular-nums;
+  }
+  .vale-talon-mes {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--papel-acento);
+  }
+  .vale-cuerpo {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 16px 16px 14px 18px;
+    min-width: 0;
+    transition: opacity 0.3s ease;
+  }
+  .vale-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .vale-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--papel-acento);
+  }
+  .vale-sin-fin {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--papel-titulo-rgb) / 0.3);
+    color: var(--papel-titulo);
+  }
+  .vale-titulo {
+    margin: 0;
+    font-family: var(--letra-titulo);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--papel-titulo);
+    overflow-wrap: anywhere;
+  }
+  /* Más específico que ".boveda-modal-card p", que es para el texto de la carta. */
+  .boveda-modal-card .vale-detalle {
+    margin: 0;
+    max-width: none;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--paper-text);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .vale-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgb(var(--paper-text-rgb) / 0.14);
+    font-size: 0.76rem;
+    color: rgb(var(--paper-text-rgb) / 0.82);
+  }
+  .vale-pie b {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--papel-acento);
+  }
+  .vale-folio {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Canjeado: el ticket se apaga un poco y aparece el sello, como un timbre de goma. */
+  .vale.is-canjeado .vale-cuerpo {
+    opacity: 0.5;
+  }
+  .vale-sello {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    translate: 0 -50%;
+    rotate: -12deg;
+    padding: 6px 12px;
+    border: 3px solid var(--papel-acento);
+    border-radius: 10px;
+    color: var(--papel-acento);
+    font-family: var(--letra-titulo);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    pointer-events: none;
+    animation: estampar-vale 0.35s ease-out;
+  }
+  .vale-sello:empty {
+    display: none;
+  }
+  @keyframes estampar-vale {
+    from {
+      scale: 1.6;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vale-sello {
+      animation: none;
+    }
+  }
+
   @media (max-width: 920px) {
     .boveda-grid {
       grid-template-columns: repeat(2, 1fr);

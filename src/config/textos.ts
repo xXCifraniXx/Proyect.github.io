@@ -160,6 +160,18 @@ export const textos = {
   ariaPuertaCerrada: "Puerta {dia}: se abre el {fecha}",
   ariaPuertaPronto: "Puerta {dia}: todavía no está lista",
   ariaPuertaAbrir: "Abrir la puerta {dia}",
+
+  // Vale de una puerta del adviento ({por} se rellena solo)
+  valeEyebrow: "Vale por",
+  valeNoCaduca: "No caduca",
+  valeCuando: "Cuándo",
+  valeCuandoQuieras: "Cuando quieras",
+  valeFolio: "N.º",
+  valeCanjear: "Canjear",
+  valeCanjeado: "Canjeado",
+  valeDeshacer: "Deshacer",
+  valeError: "No se pudo abrir este vale en este navegador. Prueba a abrir la página en otro.",
+  ariaVale: "Vale por {por}",
   ariaPuertaAbierta: "Volver a leer la puerta {dia}: {titulo}",
 
   // Constelación

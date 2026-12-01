@@ -5,6 +5,7 @@ import { formatoFechaLarga } from "../../lib/fechas.ts";
 import { TEXTOS } from "../../lib/contenido.ts";
 import { rellenar } from "../../lib/rellenar.ts";
 import { destinoDeSeccion, EnlacePagina } from "../navegacion/index.ts";
+import ValeCupon from "./ValeCupon.tsx";
 
 interface VentanaCartaProps {
   /** La carta a mostrar, o null si la ventana está cerrada. */
@@ -14,9 +15,10 @@ interface VentanaCartaProps {
 
 /*
   VENTANA DE UNA CARTA ABIERTA
-  La usan La Bóveda y el pastel de cumpleaños. Se cierra con la ×, con
-  Escape o tocando fuera. Si la carta trae un botón (accion), lleva a la
-  página de esa sección.
+  La usan La Bóveda, el adviento y el pastel de cumpleaños. Se cierra con la
+  ×, con Escape o tocando fuera. Si la carta trae un vale (las puertas del
+  adviento), lo muestra como ticket (ValeCupon). Si trae un botón (accion),
+  lleva a la página de esa sección.
 
   Es un <dialog> del navegador: mientras está abierta, lo de atrás no se
   puede tocar ni alcanzar con Tab, y al cerrarla el foco vuelve al botón
@@ -95,7 +97,10 @@ export default function VentanaCarta({ abierta, onCerrar }: VentanaCartaProps) {
               decoding="async"
             />
           )}
-          <p>{texto}</p>
+          {/* Una puerta que solo trae vale no tiene texto. */}
+          {texto && <p>{texto}</p>}
+          {/* La key: el vale de otra carta empieza con su propio estado de "canjeado". */}
+          {abierta.carta.valeSellado && <ValeCupon key={abierta.id} carta={abierta.carta} fecha={abierta.fecha} />}
           {accion && destino && (
             <EnlacePagina className="btn btn-primary" ruta={destino.ruta} ancla={destino.ancla} onClick={irA}>
               {accion.etiqueta || TEXTOS.cartaIrAhi}
