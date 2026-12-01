@@ -1,10 +1,12 @@
 import type { CartaConEdad } from "../../lib/cartas.ts";
 import { CONFIG } from "../../lib/contenido.ts";
 import { cartaDeCumple } from "../../lib/cumple.ts";
+import type { Carta } from "../../types/config.ts";
+import { mensajeMesVigente, tituloDelMes } from "../mensaje-mes/index.ts";
 
 /** Carta de La Bóveda lista para mostrar, con su fecha ya convertida. */
 export interface CartaBoveda {
-  /** Para la key de React: "cumple" o la fecha. */
+  /** Para la key de React: "cumple", la fecha o "mes-" y la fecha (un mensaje del mes). */
   id: string;
   carta: CartaConEdad;
   fecha: Date;
@@ -54,6 +56,41 @@ function armarCartas(): CartaBoveda[] {
 }
 
 export const CARTAS_BOVEDA = armarCartas();
+
+const porFecha = (a: CartaBoveda, b: CartaBoveda) => a.fecha.getTime() - b.fecha.getTime();
+
+/**
+ * Los mensajes del mes (config.mensajesMes) como cartas de La Bóveda, con su
+ * título de la portada ("Ocho meses"). Se arman una vez, como las otras.
+ */
+export function cartasDeMeses(lista: readonly Carta[] = CONFIG.mensajesMes ?? []): CartaBoveda[] {
+  return lista
+    .filter((mensaje) => !mensaje.borrador && mensaje.fecha && (mensaje.mensaje || mensaje.mensajeSellado))
+    .map((mensaje): CartaBoveda => {
+      const fecha = new Date(mensaje.fecha);
+      return { id: `mes-${mensaje.fecha}`, carta: { ...mensaje, titulo: tituloDelMes(mensaje.titulo, fecha) }, fecha };
+    })
+    .filter((c) => !Number.isNaN(c.fecha.getTime()));
+}
+
+const CARTAS_DE_MESES = cartasDeMeses();
+
+/*
+  Las cartas de La Bóveda de hoy: las de siempre y, además, los mensajes del
+  mes que ya dejaron la portada (pasó su mes o llegó el siguiente), para que
+  se puedan volver a leer. El de este mes no se repite: sigue en la portada.
+  Cada carta es siempre el mismo objeto; solo cambia cuáles se muestran.
+*/
+export function cartasDeLaBoveda(
+  ahora: Date,
+  cartas: readonly CartaBoveda[] = CARTAS_BOVEDA,
+  meses: readonly CartaBoveda[] = CARTAS_DE_MESES,
+  lista: Carta[] = CONFIG.mensajesMes ?? []
+): CartaBoveda[] {
+  const vigente = mensajeMesVigente(lista, ahora);
+  const pasados = meses.filter((mes) => mes.fecha <= ahora && mes.carta.fecha !== vigente?.fecha);
+  return pasados.length === 0 ? [...cartas] : [...cartas, ...pasados].sort(porFecha);
+}
 
 /** La carta de cumpleaños de este año, si está en La Bóveda. */
 export const CARTA_CUMPLE = CARTAS_BOVEDA.find((c) => c.id === "cumple") ?? null;

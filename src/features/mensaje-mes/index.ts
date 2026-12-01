@@ -1,2 +1,2 @@
 export { default as MensajeDelMes } from "./MensajeDelMes.tsx";
-export { mensajeMesVigente } from "./mensajeMes.ts";
+export { mensajeMesVigente, tituloDelMes } from "./mensajeMes.ts";

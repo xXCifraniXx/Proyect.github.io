@@ -266,10 +266,14 @@ mina y de descanso (1–60) y hora de regreso.
 - Si no se puede abrir, se muestra `textos.bovedaSelloError`.
 - La clave viaja con la página: protege de la lectura casual, no de un ataque.
 
-**Cartas** = `boveda.cartas` + la carta de cumpleaños del año (2.4).
+**Cartas** = `boveda.cartas` + la carta de cumpleaños del año (2.4) + los
+mensajes del mes que ya dejaron la portada (2.3).
 
 - Se omiten las `borrador: true`.
 - Se ordenan por `fecha`.
+- Un mensaje del mes entra cuando deja de verse en la portada (pasó su mes o
+  llegó el siguiente), como carta abierta con su fecha y el título de la
+  portada ("Ocho meses"). El de este mes no se repite en La Bóveda.
 - Sin cartas: se muestra `textos.bovedaEmpty`.
 
 **Recuerdos** (debajo de las cartas, con el título `textos.bovedaRecuerdos`,
@@ -324,6 +328,7 @@ muestra el botón.
 - **Texto**: descifrado (2.2) y separado en párrafos por cada línea en blanco.
 - **Firma**: `textos.mesFirma`.
 - Usa el mismo "ahora" que el cumpleaños, incluida la vista previa.
+- Cuando deja la portada, **queda en La Bóveda** para volver a leerlo (2.2).
 
 ### 2.4 Modo cumpleaños
 

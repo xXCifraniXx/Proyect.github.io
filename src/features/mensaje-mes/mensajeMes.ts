@@ -1,6 +1,7 @@
 import { CONFIG } from "../../config/index.ts";
 import type { Carta } from "../../types/config.ts";
 import { ahora } from "../../lib/cumple.ts";
+import { mesesEntre } from "../../lib/fechas.ts";
 
 /** Mensaje del mes con su fecha de inicio ya convertida. */
 export interface NotaDelMes extends Carta {
@@ -24,4 +25,32 @@ export function mensajeMesVigente(lista: Carta[] = CONFIG.mensajesMes ?? [], now
   const fin = new Date(nota.inicio);
   fin.setMonth(fin.getMonth() + 1);
   return now < fin ? nota : null;
+}
+
+const NUMEROS_MESES = [
+  "",
+  "Un mes",
+  "Dos meses",
+  "Tres meses",
+  "Cuatro meses",
+  "Cinco meses",
+  "Seis meses",
+  "Siete meses",
+  "Ocho meses",
+  "Nueve meses",
+  "Diez meses",
+  "Once meses",
+  "Un año"
+];
+
+/**
+ * El título de un mensaje del mes: el suyo, si tiene; si no, los meses
+ * completos desde el inicio de la relación ("Ocho meses"). Lo usan la
+ * portada y La Bóveda, donde queda cuando pasa su mes.
+ */
+export function tituloDelMes(titulo: string | undefined, inicio: Date): string {
+  if (titulo) return titulo;
+  const inicioRelacion = new Date(CONFIG.fechas?.inicioRelacion ?? inicio);
+  const meses = mesesEntre(inicioRelacion, inicio);
+  return NUMEROS_MESES[meses] || `${meses} meses`;
 }

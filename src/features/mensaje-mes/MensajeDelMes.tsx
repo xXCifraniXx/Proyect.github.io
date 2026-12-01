@@ -1,25 +1,9 @@
 import { useTextoCarta } from "../../hooks/useTextoCarta.ts";
 import { enParrafos } from "../../lib/cartas.ts";
-import { CONFIG, NOMBRES, TEXTOS } from "../../lib/contenido.ts";
-import { formatoFechaLarga, mesesEntre } from "../../lib/fechas.ts";
-import type { NotaDelMes } from "./mensajeMes.ts";
+import { NOMBRES, TEXTOS } from "../../lib/contenido.ts";
+import { formatoFechaLarga } from "../../lib/fechas.ts";
+import { tituloDelMes, type NotaDelMes } from "./mensajeMes.ts";
 import { Seccion } from "../../components/ui/index.ts";
-
-const NUMEROS_MESES = [
-  "",
-  "Un mes",
-  "Dos meses",
-  "Tres meses",
-  "Cuatro meses",
-  "Cinco meses",
-  "Seis meses",
-  "Siete meses",
-  "Ocho meses",
-  "Nueve meses",
-  "Diez meses",
-  "Once meses",
-  "Un año"
-];
 
 interface MensajeDelMesProps {
   /** El mensaje que toca hoy (lo elige App con mensajeMesVigente). */
@@ -35,9 +19,7 @@ interface MensajeDelMesProps {
 export default function MensajeDelMes({ nota }: MensajeDelMesProps) {
   const texto = useTextoCarta(nota);
 
-  const inicioRelacion = new Date(CONFIG.fechas?.inicioRelacion ?? nota.inicio);
-  const meses = mesesEntre(inicioRelacion, nota.inicio);
-  const titulo = nota.titulo || NUMEROS_MESES[meses] || `${meses} meses`;
+  const titulo = tituloDelMes(nota.titulo, nota.inicio);
 
   return (
     <Seccion id="mensaje-mes" className="month-note-section" ariaLabelledby="mesTitulo">
