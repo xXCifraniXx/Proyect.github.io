@@ -40,7 +40,8 @@ export const boveda: Boveda = {
     {
       // borrador: true = no aparece en la página. Quítalo cuando la carta tenga su texto.
       borrador: true,
-      fecha: "2026-12-24T00:00:00",
+      // Se abre a la medianoche de Nochebuena, la hora del abrazo de Navidad (lo eligió Jorge).
+      fecha: "2026-12-25T00:00:00",
       icono: "🎄",
       titulo: "Feliz Navidad, mi vida",
       mensaje: ""
