@@ -26,13 +26,13 @@
           "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
         },
         {
-          "source": "/@(adviento|meses|bajada|cumple|boveda|entretenimiento|este-mes|carta|tiempo|musica|cielo|juego){,/}",
+          "source": "/@(resumen|adviento|meses|bajada|cumple|boveda|entretenimiento|este-mes|carta|tiempo|musica|cielo|juego){,/}",
           "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
         }
       ],
       "rewrites": [
         {
-          "source": "/@(adviento|meses|bajada|cumple|boveda|entretenimiento|este-mes|carta|tiempo|musica|cielo|juego){,/}",
+          "source": "/@(resumen|adviento|meses|bajada|cumple|boveda|entretenimiento|este-mes|carta|tiempo|musica|cielo|juego){,/}",
           "destination": "/index.html"
         }
       ]

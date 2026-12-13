@@ -19,8 +19,11 @@ import { ProveedorMusica } from "./features/musica/index.ts";
 import { FranjaTiempo } from "./features/tiempo/index.ts";
 import { Fondo, LimiteDeError, PaginaConError, ProgresoScroll } from "./components/ui/index.ts";
 import { MensajeDelMes, mensajeMesVigente } from "./features/mensaje-mes/index.ts";
-import { Adviento, Bajadas, Cumpleanos, Entretenimiento, Galeria, precargarPaginas } from "./paginas.ts";
+import { Adviento, Bajadas, Cumpleanos, Entretenimiento, Galeria, precargarPaginas, Resumen } from "./paginas.ts";
+import { AnioNuevo } from "./features/anio-nuevo/index.ts";
 import { estadoAdviento } from "./lib/adviento.ts";
+import { momentoAnioNuevo } from "./lib/anioNuevo.ts";
+import { estadoResumen } from "./lib/resumen.ts";
 import { esNavidad } from "./lib/navidad.ts";
 import { celebrar } from "./lib/confeti.ts";
 import { CONFIG, NOMBRES, TEXTOS } from "./lib/contenido.ts";
@@ -48,6 +51,9 @@ export default function App() {
   const cumple = useMemo(() => ocurrenciaEn(dia), [dia]);
   const estadoCumple = cumple?.estado ?? null;
   const adviento = estadoAdviento(dia);
+  const resumen = estadoResumen(dia);
+  // El 31 de diciembre y el 1 de enero, la portada tiene la cuenta regresiva / "¡Feliz año!".
+  const anioNuevo = useMemo(() => momentoAnioNuevo(dia), [dia]);
 
   // Los textos, la carta y los adornos del cumpleaños se arman al cargar la
   // página: si su estado cambia con la página abierta, se recarga. Lo mismo
@@ -55,7 +61,10 @@ export default function App() {
   useRecargarSiCambia(estadoCumple);
   useRecargarSiCambia(esNavidad(dia));
 
-  const { menu, todas } = useMemo(() => paginasDeHoy({ adviento, cumple: estadoCumple }), [adviento, estadoCumple]);
+  const { menu, todas } = useMemo(
+    () => paginasDeHoy({ adviento, resumen, cumple: estadoCumple }),
+    [adviento, resumen, estadoCumple]
+  );
 
   // Lo que ya pasó queda de recuerdo en La Bóveda, con un link a su página.
   const recuerdos = useMemo(() => {
@@ -69,6 +78,15 @@ export default function App() {
         ruta: "/cumple"
       });
     }
+    if (resumen === "pasado") {
+      lista.push({
+        id: "resumen",
+        icono: "✨",
+        titulo: rellenar(TEXTOS.bovedaRecuerdoResumen, { anio: CONFIG.resumen?.anio ?? "" }),
+        detalle: TEXTOS.bovedaRecuerdoResumenDetalle,
+        ruta: "/resumen"
+      });
+    }
     if (adviento === "pasado") {
       lista.push({
         id: "adviento",
@@ -79,7 +97,7 @@ export default function App() {
       });
     }
     return lista;
-  }, [cumple, adviento]);
+  }, [cumple, adviento, resumen]);
 
   const ruta = useRuta();
   const pagina = todas.find((enlace) => enlace.ruta === ruta) ?? null;
@@ -108,6 +126,7 @@ export default function App() {
   };
 
   const secciones: Record<IdPagina, ReactNode> = {
+    resumen: <Resumen />,
     adviento: <Adviento />,
     "linea-tiempo": <Galeria />,
     calendario: <Bajadas />,
@@ -152,6 +171,11 @@ export default function App() {
               <LimiteDeError nombre="inicio">
                 <Inicio enlaces={menu} />
               </LimiteDeError>
+              {anioNuevo && (
+                <LimiteDeError nombre="año nuevo">
+                  <AnioNuevo momento={anioNuevo} rutaResumen={todas.find((e) => e.id === "resumen")?.ruta ?? null} />
+                </LimiteDeError>
+              )}
               {nota && (
                 <LimiteDeError nombre="mensaje del mes">
                   <MensajeDelMes nota={nota} />

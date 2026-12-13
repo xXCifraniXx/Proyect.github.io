@@ -1,0 +1,67 @@
+/* Año Nuevo: la cuenta regresiva del 31 y el "¡Feliz {año}!" del 1 de enero, en la portada. */
+@layer secciones {
+  .anio-nuevo {
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 5vw, 40px) clamp(18px, 4vw, 34px);
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  /* El año, grande y con el brillo de la espuma al caramelo. */
+  .anio-nuevo-anio {
+    margin: 4px 0 0;
+    font-family: var(--letra-titulo);
+    font-weight: 900;
+    font-size: clamp(4.2rem, 22vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, var(--gold), var(--rose) 70%, var(--rose-strong));
+    background-clip: text;
+    color: transparent;
+  }
+  .anio-nuevo h2 {
+    margin-top: 0;
+    font-size: clamp(1.5rem, 6vw, 2.4rem);
+    line-height: 1.15;
+  }
+  .anio-nuevo-cuenta {
+    width: min(100%, 360px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .anio-nuevo-cuenta div {
+    padding: 12px 6px;
+    border-radius: 18px;
+    background: rgb(var(--claro-rgb) / 0.08);
+    border: 1px solid var(--stroke);
+  }
+  .anio-nuevo-cuenta strong {
+    display: block;
+    color: var(--gold);
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .anio-nuevo-cuenta span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .anio-nuevo-texto {
+    max-width: 42ch;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .anio-nuevo-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+}

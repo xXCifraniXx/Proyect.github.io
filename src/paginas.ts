@@ -9,6 +9,7 @@ import { lazy } from "react";
   franja del tiempo y la música vienen en la carga inicial.
 */
 const cargadores = {
+  resumen: () => import("./features/resumen/index.ts").then((m) => ({ default: m.Resumen })),
   adviento: () => import("./features/adviento/index.ts").then((m) => ({ default: m.Adviento })),
   galeria: () => import("./features/galeria/index.ts").then((m) => ({ default: m.Galeria })),
   bajadas: () => import("./features/bajadas/index.ts").then((m) => ({ default: m.Bajadas })),
@@ -16,6 +17,7 @@ const cargadores = {
   entretenimiento: () => import("./features/entretenimiento/index.ts").then((m) => ({ default: m.Entretenimiento }))
 };
 
+export const Resumen = lazy(cargadores.resumen);
 export const Adviento = lazy(cargadores.adviento);
 export const Galeria = lazy(cargadores.galeria);
 export const Bajadas = lazy(cargadores.bajadas);

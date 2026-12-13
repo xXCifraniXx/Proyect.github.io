@@ -1,4 +1,5 @@
 import { CONFIG, TEXTOS } from "../../lib/contenido.ts";
+import { rellenar } from "../../lib/rellenar.ts";
 import type { Ocurrencia } from "../../lib/cumple.ts";
 
 /*
@@ -15,7 +16,7 @@ import type { Ocurrencia } from "../../lib/cumple.ts";
 */
 
 /** Id de cada página (el de su sección). */
-export type IdPagina = "adviento" | "linea-tiempo" | "calendario" | "cumple" | "boveda" | "entretenimiento";
+export type IdPagina = "resumen" | "adviento" | "linea-tiempo" | "calendario" | "cumple" | "boveda" | "entretenimiento";
 
 export interface Enlace {
   id: IdPagina;
@@ -30,6 +31,7 @@ export const INICIO = "/";
 
 /** Todas las páginas, en el orden del menú. */
 export const PAGINAS: readonly Enlace[] = [
+  { id: "resumen", ruta: "/resumen", texto: rellenar(TEXTOS.navResumen, { anio: CONFIG.resumen?.anio ?? "" }) },
   { id: "adviento", ruta: "/adviento", texto: TEXTOS.navAdviento },
   { id: "linea-tiempo", ruta: "/meses", texto: TEXTOS.navMeses },
   { id: "calendario", ruta: "/bajada", texto: TEXTOS.navBajada },
@@ -65,6 +67,8 @@ export const RUTAS_VIEJAS: readonly `/${string}`[] = Object.values(SECCIONES_MOV
 export interface EnlacesVisibles {
   /** Época del calendario de adviento (lib/adviento.ts): en el menú mientras dura; después, en La Bóveda. */
   adviento?: "vigente" | "pasado" | null;
+  /** Época del resumen del año (lib/resumen.ts): en el menú mientras dura; después, en La Bóveda. */
+  resumen?: "vigente" | "pasado" | null;
   /** Estado del cumpleaños; fuera de sus fechas (null) no hay página. */
   cumple?: Ocurrencia["estado"] | null;
 }
@@ -81,21 +85,25 @@ const SIN_PAGINA_POR_CONFIG: Partial<Record<IdPagina, boolean>> = {
 };
 
 /**
- * Las páginas que existen hoy (SPEC 1.1 y 1.2). "Adviento" está en el menú
+ * Las páginas que existen hoy (SPEC 1.1 y 1.2). "Nuestro 2026" (el resumen
+ * del año) va primero en el menú en su época y después se abre desde La
+ * Bóveda, igual que "Adviento", que está en el menú
  * en su época y, cuando ya pasó, se abre desde La Bóveda. "Cumpleaños" está
  * en el menú antes y el mismo día (ese día, primero); en los días de después
  * se abre desde La Bóveda.
  */
-export function paginasDeHoy({ adviento = null, cumple = null }: EnlacesVisibles = {}): PaginasDeHoy {
+export function paginasDeHoy({ adviento = null, resumen = null, cumple = null }: EnlacesVisibles = {}): PaginasDeHoy {
   const existe = (enlace: Enlace): boolean => {
     if (SIN_PAGINA_POR_CONFIG[enlace.id]) return false;
     if (enlace.id === "adviento") return adviento !== null;
+    if (enlace.id === "resumen") return resumen !== null;
     if (enlace.id === "cumple") return cumple !== null;
     return true;
   };
   const todas = PAGINAS.filter(existe);
   const enMenu = (enlace: Enlace): boolean => {
     if (enlace.id === "adviento") return adviento === "vigente";
+    if (enlace.id === "resumen") return resumen === "vigente";
     if (enlace.id === "cumple") return cumple === "antes" || cumple === "hoy";
     return true;
   };

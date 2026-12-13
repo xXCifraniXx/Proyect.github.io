@@ -1,0 +1,191 @@
+/* Nuestro 2026: la historia del año, una página a la vez. */
+@layer secciones {
+  /* Del ancho de un celular también en pantallas grandes, como una historia. */
+  .resumen-historia,
+  .resumen-controles {
+    max-width: 460px;
+    margin-inline: auto;
+  }
+  .resumen-historia {
+    position: relative;
+    min-height: min(72vh, 620px);
+    display: grid;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    background:
+      radial-gradient(circle at 18% 0%, rgb(var(--rose-rgb) / 0.32), transparent 55%),
+      radial-gradient(circle at 92% 100%, rgb(var(--lilac-rgb) / 0.26), transparent 50%),
+      linear-gradient(180deg, var(--bg-3), var(--bg-1));
+  }
+  /* Una rayita por página, como en una historia: las vistas, en espuma. */
+  .resumen-progreso {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    z-index: 3;
+    display: flex;
+    gap: 4px;
+  }
+  .resumen-progreso span {
+    flex: 1;
+    height: 3px;
+    border-radius: 999px;
+    background: rgb(var(--claro-rgb) / 0.22);
+    transition: background-color 0.3s ease;
+  }
+  .resumen-progreso span.is-hecho {
+    background: var(--gold);
+  }
+  .resumen-diapositiva {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 14px;
+    padding: 52px clamp(18px, 6vw, 40px) 32px;
+    text-align: center;
+    animation: entrar-diapositiva 0.45s ease-out;
+  }
+  @keyframes entrar-diapositiva {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+  .resumen-grande {
+    margin: 0;
+    font-family: var(--letra-titulo);
+    font-weight: 900;
+    font-size: clamp(4rem, 24vw, 7rem);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, var(--gold), var(--rose) 70%, var(--rose-strong));
+    background-clip: text;
+    color: transparent;
+  }
+  .resumen-titulo {
+    margin: 0;
+    font-family: var(--letra-titulo);
+    font-size: clamp(1.4rem, 6.5vw, 2.1rem);
+    line-height: 1.15;
+  }
+  .resumen-texto {
+    max-width: 34ch;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .resumen-firma {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .resumen-fotos {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .resumen-fotos.is-muchas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .resumen-fotos li {
+    display: grid;
+    gap: 4px;
+  }
+  .resumen-fotos img {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--stroke);
+  }
+  .resumen-fotos span {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .resumen-numeros {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .resumen-numeros li {
+    flex: 1 1 84px;
+    max-width: 120px;
+    padding: 14px 8px;
+    border-radius: 18px;
+    background: rgb(var(--claro-rgb) / 0.08);
+    border: 1px solid var(--stroke);
+  }
+  .resumen-numeros strong {
+    display: block;
+    color: var(--gold);
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .resumen-numeros span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  /* Las dos mitades que se tocan para pasar de página. */
+  .resumen-zona {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    cursor: pointer;
+  }
+  .resumen-zona-atras {
+    left: 0;
+    width: 30%;
+  }
+  .resumen-zona-adelante {
+    right: 0;
+    width: 70%;
+  }
+  /* Un botón dentro de una página (la canción, ver otra vez) va encima de las zonas. */
+  .resumen-encima {
+    position: relative;
+    z-index: 2;
+  }
+  .resumen-controles {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .resumen-controles .btn {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .resumen-controles .btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .resumen-paso {
+    white-space: nowrap;
+    color: var(--muted-2);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .resumen-diapositiva {
+      animation: none;
+    }
+  }
+}

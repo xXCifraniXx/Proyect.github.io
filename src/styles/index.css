@@ -17,11 +17,13 @@
 @import "./base.css";
 
 @import "../features/inicio/inicio.css";
+@import "../features/anio-nuevo/anio-nuevo.css";
 @import "../features/tiempo/tiempo.css";
 @import "../features/carta/carta.css";
 @import "../features/musica/musica.css";
 @import "../features/galeria/galeria.css";
 @import "../features/mensaje-mes/mensaje-mes.css";
+@import "../features/resumen/resumen.css";
 @import "../features/adviento/adviento.css";
 @import "../features/boveda/boveda.css";
 @import "../features/constelacion/constelacion.css";

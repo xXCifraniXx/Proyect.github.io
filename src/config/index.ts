@@ -8,6 +8,7 @@
     boveda.ts      las cartas de La Bóveda
     cumpleanos.ts  fecha de nacimiento, carta y textos del día del cumpleaños
     adviento.ts    año y fechas del calendario de adviento
+    resumen.ts     año y fechas del resumen "Nuestro 2026"
     puertas.ts     las 24 puertas del adviento (no van en CONFIG: se cargan
                    solo con su página)
     general.ts     nombres, fechas, rotación de mina, canción, juego y opciones
@@ -22,6 +23,7 @@ import { boveda } from "./boveda.ts";
 import { cumpleanos } from "./cumpleanos.ts";
 import { fechas, juego, musica, nombres, opciones, rotacionMina } from "./general.ts";
 import { lineaTiempo, mensajesMes } from "./meses.ts";
+import { resumen } from "./resumen.ts";
 import { textos } from "./textos.ts";
 
 export const CONFIG: Config = {
@@ -36,5 +38,6 @@ export const CONFIG: Config = {
   juego,
   cumpleanos,
   opciones,
-  adviento
+  adviento,
+  resumen
 };

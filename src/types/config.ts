@@ -87,6 +87,15 @@ export interface PuertaAdviento extends Omit<Carta, "fecha"> {
   dia: number;
 }
 
+/** Resumen del año ("Nuestro 2026"): de qué año es y cuándo está en el menú. */
+export interface Resumen {
+  anio: number;
+  /** Desde cuándo está en el menú, "AAAA-MM-DDTHH:MM:SS". */
+  desde: string;
+  /** Hasta cuándo (sin incluirlo); después queda de recuerdo en La Bóveda. */
+  hasta: string;
+}
+
 export interface Cancion {
   titulo?: string;
   artista?: string;
@@ -116,6 +125,8 @@ export interface Opciones {
   calendarioDesdeHoy?: boolean;
   /** En diciembre, fondo navideño (nieve y luces de Navidad). Si falta, sí. */
   fondoNavidad?: boolean;
+  /** El 31 de diciembre, cuenta regresiva a Año Nuevo en la portada (y el 1 de enero, "¡Feliz {año}!"). Si falta, sí. */
+  anioNuevo?: boolean;
 }
 
 export interface Boveda {
@@ -141,6 +152,7 @@ export interface Config {
   opciones?: Opciones;
   /** Las puertas no van aquí: están en config/puertas.ts y se cargan con su página. */
   adviento?: Adviento;
+  resumen?: Resumen;
 }
 
 /** Configuración de Firebase (src/config/firebase.ts). */

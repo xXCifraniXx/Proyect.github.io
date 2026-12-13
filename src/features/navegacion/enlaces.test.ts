@@ -22,6 +22,17 @@ describe("paginasDeHoy (el menú corto)", () => {
     expect(ids(enlacesVisibles({ adviento: "vigente" }))[0]).toBe("adviento");
   });
 
+  it("«Nuestro 2026», en su época, va primero (antes que el adviento); después, solo desde La Bóveda", () => {
+    expect(ids(enlacesVisibles({ resumen: "vigente", adviento: "vigente" })).slice(0, 2)).toEqual([
+      "resumen",
+      "adviento"
+    ]);
+    const { menu, todas } = paginasDeHoy({ resumen: "pasado" });
+    expect(ids(menu)).not.toContain("resumen");
+    expect(ids(todas)).toContain("resumen");
+    expect(ids(paginasDeHoy().todas)).not.toContain("resumen");
+  });
+
   it("cuando el adviento pasó, no está en el menú pero su página se sigue abriendo (desde La Bóveda)", () => {
     const { menu, todas } = paginasDeHoy({ adviento: "pasado" });
     expect(ids(menu)).not.toContain("adviento");

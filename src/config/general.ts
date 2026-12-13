@@ -67,5 +67,9 @@ export const opciones: Opciones = {
   calendarioDesdeHoy: true,
   // true = todo diciembre el fondo es navideño: nieve y luces de Navidad.
   // Para verlo antes: ?fondo=navidad en el link.
-  fondoNavidad: true
+  fondoNavidad: true,
+  // true = el 31 de diciembre, cuenta regresiva a Año Nuevo en la portada, con
+  // fuegos artificiales a las 00:00 (y el 1 de enero, "¡Feliz año!").
+  // Para verlo antes: ?anio-nuevo=cuenta (la medianoche llega a los 15 s) o ?anio-nuevo=feliz.
+  anioNuevo: true
 };

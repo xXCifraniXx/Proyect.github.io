@@ -61,7 +61,8 @@ Páginas, en este orden (el del menú):
 
 | Ruta | id | Página | Condición | Elementos |
 |---|---|---|---|---|
-| `/` | `inicio` | Portada | siempre | Menú (1.2); etiqueta, título y texto; botones "Abrir mi carta" (baja a la carta de esta misma portada) y segundo botón (→ `/boveda`, o `/cumple` el día del cumpleaños); sobre con carta (1.3); después, el **mensaje del mes** (solo si hay uno vigente, 2.3: hoja de papel con fecha larga, título como "Ocho meses", párrafos y firma); la **carta** (cabecera y botón "Ver mensaje sorpresa 💗" / "Ocultar mensaje 💌" que muestra u oculta `textos.surpriseMessage`); al final, el **cierre**: etiqueta, frase final, firma |
+| `/` | `inicio` | Portada | siempre | Menú (1.2); etiqueta, título y texto; botones "Abrir mi carta" (baja a la carta de esta misma portada) y segundo botón (→ `/boveda`, o `/cumple` el día del cumpleaños); sobre con carta (1.3); el 31 de diciembre y el 1 de enero, la **cuenta regresiva de Año Nuevo** (2.9); después, el **mensaje del mes** (solo si hay uno vigente, 2.3: hoja de papel con fecha larga, título como "Ocho meses", párrafos y firma); la **carta** (cabecera y botón "Ver mensaje sorpresa 💗" / "Ocultar mensaje 💌" que muestra u oculta `textos.surpriseMessage`); al final, el **cierre**: etiqueta, frase final, firma |
+| `/resumen` | `resumen` | Nuestro {anio} ✨ | en el menú (**primera**) entre `resumen.desde` y `resumen.hasta`; desde `hasta`, solo desde La Bóveda (2.10) | Una historia que se pasa tocando (2.10) |
 | `/adviento` | `adviento` | Calendario de adviento | en el menú entre `adviento.desde` y `adviento.hasta`; desde `hasta`, solo desde La Bóveda (2.8) | Cabecera, aviso del día y 24 puertas (2.8) |
 | `/meses` | `linea-tiempo` | Galería mensual | siempre | Una foto por mes (2.6), flechas ‹ ›, línea de meses |
 | `/bajada` | `calendario` | Bajada (14×7) | si la rotación está activa en `config` | Leyenda, estado actual con cuenta regresiva, barra (‹ mes › y "Hoy"), mes(es) del calendario, panel "Ajustar bajadas de mina" (2.1) |
@@ -90,7 +91,8 @@ Páginas, en este orden (el del menú):
   `/este-mes` → la portada, en el mensaje del mes; `/carta` → la portada, en
   la carta; `/tiempo` y `/musica` → la portada; `/cielo` → `/entretenimiento`,
   en la constelación; `/juego` → `/entretenimiento`, en el juego.
-- El `?…` del link (las vistas previas `?cumple=…`, `?tema=rosa` y `?fondo=navidad`) se
+- El `?…` del link (las vistas previas `?cumple=…`, `?tema=rosa`, `?fondo=navidad`,
+  `?anio-nuevo=…` y `?resumen=ver`) se
   conserva al cambiar de página, también al ir a la página del cielo y al
   volver de ella.
 - **Links viejos** (de cuando todo era una sola página): `/#{id}` pasa solo,
@@ -107,8 +109,9 @@ Las secciones aparecen suavemente la primera vez que entran en pantalla.
 **Menú de la portada:**
 
 - Marca "Para {novia}" (→ `/`) y un enlace por página del menú, en el orden
-  de 1.1: Adviento 🎄*, Meses, Bajada, Cumpleaños*, La Bóveda,
+  de 1.1: Nuestro {anio} ✨*, Adviento 🎄*, Meses, Bajada, Cumpleaños*, La Bóveda,
   Entretenimiento.
+  - *"Nuestro {anio} ✨" solo entre `resumen.desde` y `resumen.hasta` (2.10).
   - *"Adviento 🎄" solo entre `adviento.desde` y `adviento.hasta` (2.8).
   - *"Cumpleaños" en los estados `antes` y `hoy`; el día del cumpleaños, primero.
   - Con la rotación apagada, Bajada no está.
@@ -283,6 +286,8 @@ menú).
 
 - El cumpleaños, en su estado `despues` (2.4): 🎂 "Tu cumpleaños {edad}" →
   `/cumple` (el pastel, para volver a encender las velas).
+- El resumen del año, desde `resumen.hasta` (2.10): ✨ "Nuestro {anio}" →
+  `/resumen` (la historia, para volver a verla).
 - El adviento, desde `adviento.hasta` (2.8): 🎄 "Adviento {anio}" →
   `/adviento` (las 24 puertas, para volver a abrirlas).
 
@@ -505,7 +510,55 @@ hasta = 2027-01-01 00:00   (…hasta antes de aquí; desde aquí, la página
 - Hasta 640 px, 4 puertas por fila; hasta 900 px, 6; más, 8.
 - Las puertas se descargan con su página, no en la carga inicial.
 
-### 2.9 Otras reglas
+### 2.9 Año Nuevo (portada)
+
+- **Cuándo:** cada año, solo, el **31 de diciembre** (todo el día, hora del
+  celular) y el **1 de enero**. Se apaga con `opciones.anioNuevo = false`.
+- **El 31:** debajo del menú de la portada, "Último día de {anio-1}", el año
+  que empieza en grande, "Cuenta regresiva para {anio}", horas, minutos y
+  segundos hasta las 00:00 (`role="timer"`: no se anuncia cada segundo) y
+  `textos.anioNuevoTextoCuenta`.
+- **A las 00:00** (con la página abierta, sin recargar) y todo el 1 de enero:
+  "Hoy empieza {anio}", "¡Feliz {anio}!", `textos.anioNuevoTextoFeliz`,
+  **fuegos artificiales** (cohetes que estallan en chispas de los colores del
+  sitio durante unos 9 segundos, en un `<canvas>` encima de todo que no
+  bloquea los clics), el botón "Ver los fuegos otra vez" y, si existe la
+  página del resumen (2.10), "Ver nuestro {anio-1} →".
+- Con `prefers-reduced-motion`: sin fuegos y sin ese botón.
+- Los fuegos se descargan aparte, recién cuando hacen falta.
+- **Vista previa:** `?anio-nuevo=cuenta` (la medianoche llega 15 segundos
+  después de abrir la página) y `?anio-nuevo=feliz`.
+
+### 2.10 Nuestro {anio} (resumen del año)
+
+Fuente: `resumen` (`src/config/resumen.ts`): `anio = 2026`,
+`desde = 2026-12-31 00:00`, `hasta = 2027-02-01 00:00`. En el menú
+(primera) entre `desde` y `hasta`; desde `hasta`, de recuerdo en La
+Bóveda (2.2). Vista previa en cualquier fecha: `?resumen=ver`.
+
+- **Una historia** que se pasa tocando: a la derecha (70 %) sigue, a la
+  izquierda (30 %) vuelve; con teclado, los botones "← Anterior" y
+  "Siguiente →" de abajo, con "{n} de {total}" entre ellos. Arriba, una
+  rayita por página (las vistas, en espuma). Cada página entra con una
+  animación corta (ninguna con `prefers-reduced-motion`).
+- **Páginas**, en orden (una sin datos no se muestra):
+  1. Portada: "Nuestro año", el año en grande, "Nuestro {anio}".
+  2. Días juntos desde `inicioRelacion` hasta el 31 de diciembre (o hasta
+     hoy, si todavía no termina) y los meses completos.
+  3. Una foto por mes de ese año (`lineaTiempo`), en filas de 3 (con 10 o
+     más, de 4), con el mes en tres letras.
+  4. Cartas de ese año que ya se pueden leer (La Bóveda, la de cumpleaños y
+     los mensajes del mes), puertas del adviento con algo y cupones, y cuántos
+     canjeó en este celular (`vales-canjeados`).
+  5. Las estrellas del cielo (se cuentan en Firestore al abrir la página; sin
+     conexión, una frase sin número).
+  6. La canción (la primera de `musica.canciones`) con un botón para
+     escucharla o pausarla (la misma música de la barra).
+  7. Cierre: el año siguiente en grande, `textos.resumenCierreTitulo`,
+     `textos.resumenCierreTexto`, la firma y "Ver otra vez".
+- La página se descarga aparte, con Firebase solo para contar las estrellas.
+
+### 2.11 Otras reglas
 
 - La franja "Tiempo juntos" (1.1) cuenta años, meses y días completos desde
   `inicioRelacion`.
@@ -517,7 +570,7 @@ hasta = 2027-01-01 00:00   (…hasta antes de aquí; desde aquí, la página
 ## 3. Contrato de datos
 
 El contenido está en `src/config/` (`textos.ts`, `meses.ts`, `boveda.ts`,
-`cumpleanos.ts`, `general.ts`, `adviento.ts`), unido en `CONFIG` por
+`cumpleanos.ts`, `general.ts`, `adviento.ts`, `resumen.ts`), unido en `CONFIG` por
 `src/config/index.ts`; las puertas del adviento, aparte en `puertas.ts`;
 Firebase en `src/config/firebase.ts` (`NUBE`). Las fotos y las canciones, en
 `public/assets/`. Tipos en `src/types/config.ts`. Las fechas son `"AAAA-MM-DDTHH:MM:SS"` en hora
@@ -531,7 +584,7 @@ interface Config {
     activa: boolean; salidaBase: string; diasMina: number; diasDescanso: number;
     horaRegreso: "HH:MM"; mesesAMostrar: 1 | 2 | 3 | 4;
   };
-  textos: Record<ClaveTexto, string>;          // 225 claves, ver abajo
+  textos: Record<ClaveTexto, string>;          // 263 claves, ver abajo
   lineaTiempo: { mes: "AAAA-MM"; titulo: string; src: string; texto: string }[];
   mensajesMes: Carta[];                         // normalmente un día 8
   musica: { volumenInicial: number; canciones: { titulo: string; artista: string; src: string }[] };  // al menos una
@@ -543,8 +596,9 @@ interface Config {
     carta: Omit<Carta, "fecha">;
     textosHoy: Partial<Record<ClaveTexto, string>>;
   };
-  opciones: { corazones: number; calendarioDesdeHoy: boolean; fondoNavidad?: boolean };
+  opciones: { corazones: number; calendarioDesdeHoy: boolean; fondoNavidad?: boolean; anioNuevo?: boolean };
   adviento: { anio: number; desde: string; hasta: string };   // las puertas, en puertas.ts
+  resumen: { anio: number; desde: string; hasta: string };    // "Nuestro 2026" (2.10)
 }
 
 interface Carta {
@@ -569,11 +623,12 @@ interface NubeConfig {
 }
 ```
 
-**Grupos de `textos`** (prefijo: cantidad): nav 7, titulo/seguir 3,
+**Grupos de `textos`** (prefijo: cantidad): nav 8, titulo/seguir 3,
 welcome 5, hero 5, letter 7, carta 3, surprise 3, timeline 4, mes 1,
 tiempo 9 (título y la franja de arriba), franja 1, label 8, return 2,
 countdown 1, calendar 4, legend 5,
-roster 16, musica 2, boveda 11 (con los recuerdos), adviento 6, vale 9,
+roster 16, musica 2, boveda 13 (con los recuerdos), adviento 6, vale 9,
+anioNuevo 8, resumen 25,
 constelacion 4, juego 8,
 cumple 13, final 3. El resto son los textos que antes estaban dentro de los
 componentes (accesibilidad, avisos, página del cielo, sesión, errores).
@@ -611,8 +666,9 @@ dominio empiezan vacías, porque el navegador las guarda por dominio):
      baja y la barra de secciones sobre el final de la página, en especial);
    - funciona también en tablet (768 px) y escritorio (≥1200 px).
 2. **Movimiento reducido:** con `prefers-reduced-motion` no hay confeti ni
-   cae la nieve de diciembre, el cielo de adorno y la página del cielo quedan
-   quietos (sin vaivén ni titileo) y la galería no anima su desplazamiento.
+   fuegos artificiales, no cae la nieve de diciembre, el cielo de adorno y la
+   página del cielo quedan quietos (sin vaivén ni titileo), la galería no anima
+   su desplazamiento y las páginas de "Nuestro {anio}" entran sin animación.
 3. **Accesibilidad:**
    - todos los controles se pueden usar con teclado y tienen foco visible;
    - cada carta abierta de La Bóveda es un botón con el nombre de la carta
