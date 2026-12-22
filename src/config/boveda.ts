@@ -38,13 +38,12 @@ export const boveda: Boveda = {
       accion: { destino: "constelacion", etiqueta: "Ir a nuestra constelación ✦" }
     },
     {
-      // borrador: true = no aparece en la página. Quítalo cuando la carta tenga su texto.
-      borrador: true,
       // Se abre a la medianoche de Nochebuena, la hora del abrazo de Navidad (lo eligió Jorge).
       fecha: "2026-12-25T00:00:00",
       icono: "🎄",
       titulo: "Feliz Navidad, mi vida",
-      mensaje: ""
+      mensajeSellado:
+        "v1.uDiXf0d5lxIeLgGaxQkYeA==.FM4VxhG3XJKqvM+D.l9J1Un0N/2h0Ep3CjZayipcuSpr9Dg2g4H99Mg9zE1E01DnKNrTiwekThmY9awcSyTQx/LhdTc75TZXsV7Apxz1tDgeCl+UEK9wsVSst3JdC4eEIOSKRsVL8+FR+HXuPv0KgyEeCQNBxqqOunmf1BbaAP9+p5Qd/SRwq3RzRE9p1tosa8cCV5+2b+iza+38M1jNyKXtrQHoRuY5N36PEcdoUN0vYBWD8yp0HQixEE1rBKHti8KOO4A9/TP9XlvTzivyvif2nAANPEqehCD5D4PW1oG42iv7RF32hQ4uc1I3+1qt1BzyacvOHna1rve6TxA8bwakdGKTdIaSBYbHVwXCvZST3mudw52QszMBIns4MdS39MpzIOiK4iUcaYFSmZm5QZhI1lggxxo1lQ5z2Ra5+YlzgihEC0mHLQv0ER+kvs9OB3e3iZXRz7Zavlt6pz0ptReOTQ/g0sHb0N9Te4MyikV7nocxVJffSlopTq/KQiEdOrUxyIg6bQNI6Id9kWCzstHUDOJXRcKYMTkLRrGLHmqRgXIk3dXYZZzQTORSyE2AcLBv1DQF9oWnmQuOTeprvNl6rypQJUiqMHQMWYyTxOoY/4JSWRNUyywhvugENn372RAfWIHRlOFEYD4lWLLaAK9FwVKR3v1L9oczy8kvY3Xlov3RWH2khmQcftNz0HnzY/Ld+MnVDYwm5gQJVKWGAscXIrBOGtpAhk+U6uweVth1Ugkx3+xfhWii/uI1VNvks7SmCT1K+F9ZicsC16Iyxz10uSr6QZC83t9cA0lStVjk0k/SifeKWgbWliGlBCwqWdhBmbUPj+OMgs1yf/juB90YoMJY2YjLHf541rZFoBtwBDW6hvkWoSgBsEeUgsruIu3gQg2OX8DN8Bc0mJIeWWtOvGn5EMoWFeCXawZ9NzWRrIYtELYfuUePC9K+3OuU75fMUCwIZZyDQEYv1lKWp828Z+RItAqgiY7akD7adVgJBwZ+K4JnVPtT3JOtF7s5lAPY1yYLz7lb94ABN82DjCtt5L/iGoLithbnr+TkPL1ebViULvR1zQi5Ez3MDNHG0K6Ofip07fw0f06tV7Tk4qDO/bSh3mY5ez+3juJ83d97Roq24Obd4Lz2yVAS2SQPTEfCEP+YrUNOMLytS+DwTu8U7r9qJnyJhQ8AfkHYdA75GTOAhaAeL8q4oe7igx/tgZ2AmKpBH3I+GPSDGJvttxXbdnXzgi4y0c52lRf5Ql1xDjdLNNQqIBZcpVqfwiMU="
     }
   ]
 };
